@@ -421,7 +421,7 @@ CONFIG_ZSTD_DECOMPRESS=y
 # 这个6.18内核配什么都出不来 chacha20-neon。RAX3000M（mt7981） 能看到，是因为它跑 6.6/6.12 
 # go c语言 rust等用户态程序需要编译自己的时候加neon 不依赖内核neon crypto driver
 # 因此以下内核符号（deepseek给的chacha20-poly1305加密算法的ARM NEON 支持，加不加其实都有neon）
-我的理解是6.12 6.6内核时代的，加不加不影响，只是提醒我本身就有neon
+# 我的理解是6.12 6.6内核时代的，加不加不影响，只是提醒我本身就有neon
 CONFIG_CRYPTO_SIMD=y
 CONFIG_KERNEL_MODE_NEON=y
 CONFIG_CRYPTO_LIB_CHACHA_ARCH=y
