@@ -12,10 +12,11 @@
 name: RTL9617C ImmortalWrt Builder
 
 on:
-  push:
-    branches:
-      - '**'
-  repository_dispatch:
+# 把 openwrt-builder.yml 的触发器改成只保留 workflow_dispatch，这样改配置、改脚本、改文档时完全不会自动编译，只有点 Run workflow 才开始。
+#  push:
+#    branches:
+#      - '**'
+#  repository_dispatch:
   workflow_dispatch:
     inputs:
       soc:
