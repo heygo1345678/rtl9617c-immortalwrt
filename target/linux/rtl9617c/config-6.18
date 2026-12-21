@@ -412,3 +412,33 @@ CONFIG_ZONE_DMA32=y
 CONFIG_ZSTD_COMMON=y
 CONFIG_ZSTD_COMPRESS=y
 CONFIG_ZSTD_DECOMPRESS=y
+
+# 添加arm neon支持ai说6.18内核 把 arm64 的 chacha/poly1305/curve25519 独立 NEON 驱动整个删掉了，
+# NEON 合并进 lib 层，由 CRYPTO_LIB_CHACHA_ARCH（default y if ARM64 && KERNEL_MODE_NEON）自动启用。
+# 也就是6.18 的KERNEL_MODE_NEON=y默认启用了的，代表默认也启用chacha/poly1305 neon
+# 6.18 验证有没有ALG通道应用（xfrm/ESP/ipsec、dm-crypt、kTLS 用）内核neon crypto driver使用命令 zcat /proc/config.gz | grep -E "CRYPTO_LIB_(CHACHA|POLY1305)_ARCH|KERNEL_MODE_NEON|^CONFIG_CRYPTO_CHACHA20="
+# 6.18内核wireguard验证是否启用neon使用命令 grep -E "chacha_4block_xor_neon|chacha_block_xor_neon|poly1305_blocks_neon" /proc/kallsyms
+# 这个6.18内核配什么都出不来 chacha20-neon。RAX3000M（mt7981） 能看到，是因为它跑 6.6/6.12 
+# go c语言 rust等用户态程序需要编译自己的时候加neon 不依赖内核neon crypto driver
+# 因此以下内核符号（deepseek给的chacha20-poly1305加密算法的ARM NEON 支持，加不加其实都有neon）
+我的理解是6.12 6.6内核时代的，加不加不影响，只是提醒我本身就有neon
+CONFIG_CRYPTO_SIMD=y
+CONFIG_KERNEL_MODE_NEON=y
+CONFIG_CRYPTO_LIB_CHACHA_ARCH=y
+CONFIG_CRYPTO_LIB_POLY1305_ARCH=y
+CONFIG_CRYPTO_LIB_CURVE25519_ARCH=y
+CONFIG_CRYPTO_CHACHA20_NEON=y
+CONFIG_CRYPTO_POLY1305_NEON=y
+CONFIG_CRYPTO_CURVE25519_NEON=y
+CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE=y
+CONFIG_IKCONFIG=y
+CONFIG_IKCONFIG_PROC=y
+
+CONFIG_ARM64_CRYPTO=y
+CONFIG_CRYPTO_SIMD=y
+CONFIG_CRYPTO_CRYPTD=y
+CONFIG_CRYPTO_AES_ARM64=y
+CONFIG_CRYPTO_SHA256_ARM64=y
+CONFIG_CRYPTO_SHA512_ARM64=y
+CONFIG_CRYPTO_AES_ARM64_BS=y
+CONFIG_CRYPTO_AES_ARM64_NEON_BLK=y
